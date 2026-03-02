@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: franquicia
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:franquicia}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:franquicia}
+    user: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.franquicias: DEBUG
+    org.springframework.r2dbc: DEBUG
+    org.springframework.boot.autoconfigure.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+    org.flywaydb: INFO
